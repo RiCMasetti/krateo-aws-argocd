@@ -1,0 +1,23 @@
+# "App of apps": one Application that syncs every Application found in gitops/apps.
+# Applied by infra/scripts/bootstrap-argocd.sh when gitops_repo_url is set in env.hcl.
+# The placeholders are replaced by the script.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: __REPO_URL__
+    targetRevision: __REVISION__
+    path: __PATH__
+    directory:
+      recurse: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

@@ -1,0 +1,22 @@
+# requires-git
+# Krateo PlatformOps. This Application only syncs ONE object: an RKE2 HelmChart (manifests/krateo).
+# RKE2's helm-controller then runs a real `helm install`. Argo CD cannot render the installer chart
+# itself: the chart depends on Helm `lookup` and install/delete hooks, which `helm template` skips.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: krateo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/RiCMasetti/krateo-aws-argocd.git
+    targetRevision: main
+    path: manifests/krateo
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

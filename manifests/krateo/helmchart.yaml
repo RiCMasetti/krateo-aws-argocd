@@ -1,0 +1,20 @@
+# Krateo installer, installed by the RKE2 helm-controller (real Helm: lookups and hooks work).
+# Deleting this object runs `helm uninstall`, whose pre-delete hooks drain the platform in order.
+# Do not delete the krateo-system namespace before this object is gone (see infra/scripts/k8s-cleanup.sh).
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: krateo-installer
+  namespace: kube-system
+spec:
+  chart: oci://ghcr.io/krateo-platformops/charts/installer
+  version: 0.3.469
+  targetNamespace: krateo-system
+  createNamespace: true
+  timeout: 15m
+  valuesContent: |-
+    bootstrap:
+      coreProvider:
+        enabled: true      # required on a bare cluster
+    exposure:
+      type: NodePort       # RKE2 has no cloud LoadBalancer controller
