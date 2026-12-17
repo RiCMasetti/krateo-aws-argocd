@@ -1,0 +1,21 @@
+# requires-git
+# Turns on the Gateway API provider in the Traefik that RKE2 ships (manifests/traefik).
+# Krateo's installer publishes its portal through Gateway API HTTPRoutes.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik-config
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/RiCMasetti/krateo-aws-argocd.git
+    targetRevision: main
+    path: manifests/traefik
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kube-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

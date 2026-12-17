@@ -19,8 +19,8 @@ Argo CD itself is installed by the bootstrap script (chart `argo-cd` 10.20.4), n
   Works with no Git server, as long as the Applications point at Helm repositories.
   Files marked `# requires-git` (such as `krateo.yaml`) are skipped in this mode.
 - `gitops_repo_url` set: the script applies the root app, and Argo CD follows Git from then on.
-  For an SSH URL of a private repo, run `make deploy-key` once and add the printed public key as a
-  read-only deploy key on the repository. The private key goes to SSM Parameter Store, never to the Git repo. Do not host this repo in Gitea: Gitea is lost on every rebuild.
+  The URL must be a public `https://` repository (private repositories are not supported).
+  Do not host this repo in Gitea: Gitea is lost on every rebuild.
 
 ## Publishing
 

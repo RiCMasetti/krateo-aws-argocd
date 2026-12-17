@@ -1,0 +1,28 @@
+# cert-manager: issues the Let's Encrypt certificate for the platform.
+# The cluster-specific objects (ClusterIssuer, Certificate) hold the domain and the hosted zone id,
+# so they are NOT in this public repo: infra/scripts/bootstrap-argocd.sh applies them from infra/manifests/.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cert-manager
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://charts.jetstack.io
+    chart: cert-manager
+    targetRevision: v1.20.2
+    helm:
+      valuesObject:
+        crds:
+          enabled: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cert-manager
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true

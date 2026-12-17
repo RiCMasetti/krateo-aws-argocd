@@ -1,0 +1,13 @@
+# Customises the rke2-traefik chart that RKE2 installs. Values here are merged over the chart defaults.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: rke2-traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    providers:
+      kubernetesGateway:
+        enabled: true     # creates the GatewayClass "traefik"; the Gateway itself is applied by the bootstrap
+    gateway:
+      enabled: false      # no default Gateway: ours (krateo-gateway) carries the HTTPS listener

@@ -12,9 +12,18 @@ spec:
   targetNamespace: krateo-system
   createNamespace: true
   timeout: 15m
+  # The hostnames contain the domain, which is not in this public repo: the bootstrap creates the Secret
+  # krateo-installer-values (key values.yaml: exposure.hosts) in kube-system before Argo CD syncs this object.
+  valuesSecrets:
+    - name: krateo-installer-values
+      keys:
+        - values.yaml
   valuesContent: |-
     bootstrap:
       coreProvider:
         enabled: true      # required on a bare cluster
     exposure:
-      type: NodePort       # RKE2 has no cloud LoadBalancer controller
+      type: Gateway        # one HTTPRoute per component (portal, authn, snowplow, sse-proxy) on the Traefik Gateway
+      gatewayRef:
+        name: krateo-gateway
+        namespace: kube-system
