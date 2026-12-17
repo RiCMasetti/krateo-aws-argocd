@@ -84,8 +84,12 @@ spec:
   volumeClaimTemplates:
     - metadata:
         name: data
+        # volumeClaimTemplates is immutable: only labels that never change
+        # between chart versions may go here (no template-version).
         labels:
-          {{- include "appenv.labels" . | nindent 10 }}
+          app.kubernetes.io/name: {{ .Values.appName }}
+          app.kubernetes.io/part-of: app-environment
+          app.kubernetes.io/component: postgres
       spec:
         accessModes: [ReadWriteOnce]
         resources:

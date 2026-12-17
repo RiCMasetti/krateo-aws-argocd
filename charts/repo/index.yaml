@@ -2,11 +2,11 @@ apiVersion: v1
 entries:
   app-environment:
   - apiVersion: v2
-    appVersion: 1.1.0
-    created: "2026-12-17T15:28:06.565515+01:00"
+    appVersion: 1.1.1
+    created: "2026-12-17T15:32:23.024375+01:00"
     description: 'Self-service application environment: namespace, quota, network
       policies, RBAC, cost-allocation labels and an optional PostgreSQL database.'
-    digest: 8e287f85bf14aa3d88337c748c7e67ba60cac795806982b2764856b09205e692
+    digest: a3c0123607c00dfd1756be81ac36490ea240cf0617d7eafa96490b5dc783f8a3
     keywords:
     - krateo
     - platform-engineering
@@ -14,14 +14,14 @@ entries:
     name: app-environment
     type: application
     urls:
-    - https://raw.githubusercontent.com/RiCMasetti/krateo-aws-argocd/main/charts/repo/app-environment-1.1.0.tgz
-    version: 1.1.0
+    - https://raw.githubusercontent.com/RiCMasetti/krateo-aws-argocd/main/charts/repo/app-environment-1.1.1.tgz
+    version: 1.1.1
   - apiVersion: v2
-    appVersion: 1.0.1
-    created: "2026-12-17T15:28:06.565238+01:00"
+    appVersion: 1.0.2
+    created: "2026-12-17T15:32:23.023718+01:00"
     description: 'Self-service application environment: namespace, quota, network
       policies, RBAC, cost-allocation labels and an optional PostgreSQL database.'
-    digest: d39a4cbbffb9be7659198aa62496d1863c2dde2e81a2e640c9840d2ec7fd5acd
+    digest: bfe8638a8567e65efda551374867a0367aa3052cd0d4df684d1de64f19dd3dfe
     keywords:
     - krateo
     - platform-engineering
@@ -29,6 +29,6 @@ entries:
     name: app-environment
     type: application
     urls:
-    - https://raw.githubusercontent.com/RiCMasetti/krateo-aws-argocd/main/charts/repo/app-environment-1.0.1.tgz
-    version: 1.0.1
-generated: "2026-12-17T15:28:06.563624+01:00"
+    - https://raw.githubusercontent.com/RiCMasetti/krateo-aws-argocd/main/charts/repo/app-environment-1.0.2.tgz
+    version: 1.0.2
+generated: "2026-12-17T15:32:23.022907+01:00"
