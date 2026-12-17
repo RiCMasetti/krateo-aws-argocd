@@ -1,0 +1,14 @@
+# Added in 1.1: containers that do not declare resources get sane defaults,
+# so they always fit inside the ResourceQuota.
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: container-defaults
+  namespace: {{ include "appenv.namespace" . }}
+  labels:
+    {{- include "appenv.labels" . | nindent 4 }}
+spec:
+  limits:
+    - type: Container
+      defaultRequest: {cpu: 100m, memory: 128Mi}
+      default: {cpu: 500m, memory: 512Mi}
