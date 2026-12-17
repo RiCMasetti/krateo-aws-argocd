@@ -13,6 +13,12 @@ The cluster is rebuilt often, so nothing in it may exist only in the cluster.
 
 Argo CD itself is installed by the bootstrap script (chart `argo-cd` 10.20.4), not from here.
 
+## What is not in this repo
+
+The domain, the hosted zone and anything account-specific. `infra/scripts/bootstrap-argocd.sh` applies those
+objects from `infra/manifests/` (Gateway, TLS store, ClusterIssuer, Certificate) and creates the Secret
+`krateo-installer-values` (the hostnames) that the Krateo `HelmChart` reads through `valuesSecrets`.
+
 ## Two modes
 
 - `gitops_repo_url = ""` in `infra/live/demo/env.hcl`: the script applies `apps/*.yaml` directly.
