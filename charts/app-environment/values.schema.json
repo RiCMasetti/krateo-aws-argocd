@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "title": "App Environment",
+  "description": "Request a new, ready-to-use environment for an application.",
+  "required": ["appName", "team", "environment", "costCenter", "size"],
+  "properties": {
+    "appName": {
+      "type": "string",
+      "title": "Application name",
+      "description": "Lowercase letters, digits and dashes. Used in the namespace name.",
+      "pattern": "^[a-z]([-a-z0-9]{0,30}[a-z0-9])?$",
+      "default": "my-app"
+    },
+    "team": {
+      "type": "string",
+      "title": "Owning team",
+      "description": "The team that owns the application and pays for it.",
+      "pattern": "^[a-z]([-a-z0-9]{0,30}[a-z0-9])?$",
+      "default": "payments"
+    },
+    "environment": {
+      "type": "string",
+      "title": "Environment",
+      "enum": ["dev", "test", "prod"],
+      "default": "dev"
+    },
+    "costCenter": {
+      "type": "string",
+      "title": "Cost center",
+      "description": "Used to allocate cost, for example cc-1234.",
+      "pattern": "^cc-[0-9]{4}$",
+      "default": "cc-0000"
+    },
+    "size": {
+      "type": "string",
+      "title": "Size",
+      "description": "Compute quota of the environment.",
+      "enum": ["small", "medium", "large"],
+      "default": "small"
+    },
+    "database": {
+      "type": "object",
+      "title": "Database",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "title": "Add a PostgreSQL database",
+          "default": false
+        },
+        "storage": {
+          "type": "string",
+          "title": "Database storage",
+          "enum": ["5Gi", "10Gi", "20Gi"],
+          "default": "5Gi"
+        }
+      }
+    }
+  }
+}

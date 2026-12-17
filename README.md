@@ -36,3 +36,19 @@ It must never contain secrets or account-specific values. Push changes from here
 ```sh
 cd gitops && git add -A && git commit -m "..." && git push
 ```
+
+## Helm charts (`charts/`)
+
+`charts/app-environment/` is the "App Environment" product that Krateo offers
+to developers (a chart with a `values.schema.json`, which drives the portal
+form). `charts/publish.sh` packages it into `charts/repo/`, which GitHub serves
+as a Helm repository:
+
+```
+https://raw.githubusercontent.com/RiCMasetti/krateo-aws-argocd/main/charts/repo
+```
+
+A Krateo `CompositionDefinition` points at that repository, chart name and
+version. To release a new version: bump `version` in `Chart.yaml`, run
+`charts/publish.sh`, commit and push. The root Argo CD app only reads `apps/`,
+so `charts/` does not affect the cluster by itself.

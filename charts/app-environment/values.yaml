@@ -1,0 +1,12 @@
+# Values of the "App Environment" product. In Krateo the portal form is
+# generated from values.schema.json, so every field here must also be there.
+
+appName: my-app          # lowercase DNS label, e.g. "payments-api"
+team: payments           # owning team; drives RBAC groups and cost allocation
+environment: dev         # dev | test | prod
+costCenter: cc-0000      # copied to every object as a cost-allocation label
+size: small              # small | medium | large -> ResourceQuota profile
+
+database:
+  enabled: false
+  storage: 5Gi

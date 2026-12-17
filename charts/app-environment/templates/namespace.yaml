@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ include "appenv.namespace" . }}
+  labels:
+    {{- include "appenv.labels" . | nindent 4 }}
+    pod-security.kubernetes.io/enforce: {{ ternary "restricted" "baseline" (eq .Values.environment "prod") }}

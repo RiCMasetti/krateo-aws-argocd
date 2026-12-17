@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: environment-quota
+  namespace: {{ include "appenv.namespace" . }}
+  labels:
+    {{- include "appenv.labels" . | nindent 4 }}
+spec:
+  hard:
+    {{- include "appenv.quota" . | nindent 4 }}
